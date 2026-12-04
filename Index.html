@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pausas Escolares 2026-2027</title>
+<style>
+:root{
+  --navy:#10243b;--blue:#1677b8;--sky:#eaf7ff;--gold:#ffd166;
+  --pause:#fff0d9;--pause-border:#f59e0b;--holiday:#e4f6e9;
+  --holiday-border:#279653;--white:#fff;--muted:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f4f8fc;color:var(--navy);min-height:100vh}
+button{font:inherit}
+.primary{
+  border:0;border-radius:40px;padding:15px 30px;background:var(--gold);color:#17324d;
+  font-weight:800;cursor:pointer;box-shadow:0 8px 25px #001c3550;transition:.2s
+}
+.primary:hover{transform:translateY(-3px) scale(1.03)}
+main{display:block;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #16324b10}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.25rem;color:var(--navy)}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:#35516c;text-decoration:none;font-weight:650;font-size:.94rem}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.theme-btn{border:1px solid #dce8f0;background:#f2f7fb;color:#17324d;border-radius:30px;padding:9px 12px;cursor:pointer;font-weight:800}
+.theme-btn:hover{background:#e1eff8}
+body.dark{--navy:#e7f0f8;--muted:#a9bdcf;background:#101c2a;color:#e7f0f8}
+body.dark header,body.dark .calendar,body.dark .details,body.dark .info-card,body.dark .planner-form,body.dark .saved-plans,body.dark .dashboard-card,body.dark .activity-card,body.dark .notice-panel{background:#192b3d;border-color:#2c4358;color:#e7f0f8}
+body.dark nav a,body.dark .planner-form label,body.dark .plan-item strong,body.dark .cal-head h3,body.dark .details h3,body.dark .info-card h3,body.dark .section-title,body.dark .saved-plans h3{color:#e7f0f8}
+body.dark .intro{background:linear-gradient(120deg,#1c354b,#203448);border-color:#34536c}
+body.dark .intro p,body.dark .details p,body.dark .info-card p,body.dark .planner-intro,body.dark .saved-hint,body.dark .plan-item p{color:#b8c9d8}
+body.dark .day{background:#22364a;color:#e7f0f8}
+body.dark .day.empty{background:transparent}
+body.dark .planner-form input,body.dark .planner-form textarea{background:#102235;color:#e7f0f8;border-color:#40586e}
+body.dark .plan-item{background:#203449;border-color:#3a5268}
+body.dark .theme-btn{background:#253d53;color:#ffe08a;border-color:#476078}
+body.dark .dashboard-card p,body.dark .activity-card p,body.dark .notice-panel p{color:#b8c9d8}
+nav a:hover{color:var(--blue)}
+.container{max-width:1360px;margin:auto;padding:22px 22px 55px}
+.intro{background:linear-gradient(120deg,#e6f6ff,#fff);border:1px solid #d7eaf6;border-radius:18px;padding:18px 24px;margin-bottom:18px}
+.kicker{color:#1478ad;font-size:.78rem;letter-spacing:2px;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.intro h2{font-size:clamp(1.45rem,3vw,2.15rem);margin-bottom:5px}
+.intro h2 span{color:var(--blue)}
+.intro p{color:#50657a;line-height:1.5;max-width:900px;font-size:.93rem}
+.section-title{font-size:1.8rem;margin:38px 0 18px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}
+.legend-item{display:flex;align-items:center;gap:8px;color:#41566b;font-size:.9rem}
+.swatch{width:14px;height:14px;border-radius:4px;display:inline-block}
+.swatch.pause{background:var(--pause);border:2px solid var(--pause-border)}
+.swatch.holiday{background:var(--holiday);border:2px solid var(--holiday-border)}
+.swatch.today{background:#e8efff;border:2px solid #5677d8}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,290px);gap:22px;align-items:start}
+.calendar,.details,.info-card{background:white;border:1px solid #e1eaf1;border-radius:20px;box-shadow:0 8px 24px #193b5710}
+.calendar{padding:28px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.cal-head h3{text-transform:capitalize;font-size:1.2rem}
+.month-btn{border:0;background:#edf5fa;color:#17324d;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:800}
+.month-btn:hover{background:#dceefa}.month-btn:disabled{opacity:.35;cursor:not-allowed}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.weekdays{font-size:.78rem;color:#718397;font-weight:800;margin-bottom:9px}
+.day{min-height:76px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid transparent;cursor:pointer;color:#233e57;background:#f8fafc;position:relative}
+.day.empty{background:transparent;cursor:default}
+.day:hover:not(.empty){border-color:#7aaed0}
+.day.pause{background:var(--pause);border-color:#f4c16e;color:#7a4800;font-weight:800}
+.day.holiday{background:var(--holiday);border-color:#9bd4a9;color:#176337;font-weight:800}
+.day.pause.holiday{background:linear-gradient(135deg,var(--pause) 0 50%,var(--holiday) 50% 100%);border-color:#b6ad76}
+.day.today{outline:2px solid #5677d8;outline-offset:1px}
+.day.selected{box-shadow:inset 0 0 0 2px #173f68}
+.dot{font-size:9px;line-height:1}
+.details{padding:23px;min-height:230px}
+.details h3{font-size:1.15rem;margin-bottom:12px}
+.details p{color:#53697e;line-height:1.6;font-size:.94rem}
+.pill{display:inline-block;margin:0 0 12px;padding:6px 10px;border-radius:30px;font-size:.76rem;font-weight:800}
+.pill.pause{background:var(--pause);color:#875000}
+.pill.holiday{background:var(--holiday);color:#176337}
+.pill.normal{background:#edf3f8;color:#52677c}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.info-card{padding:22px}
+.info-card .emoji{font-size:1.8rem;margin-bottom:10px}
+.info-card h3{margin-bottom:8px}
+.info-card p{color:#5a6e81;line-height:1.55;font-size:.93rem}
+.notice{margin-top:20px;background:#fff8e8;border:1px solid #f2d38b;border-radius:14px;padding:15px 17px;color:#72541b;line-height:1.55;font-size:.9rem}
+footer{text-align:center;padding:30px 20px;background:#10243b;color:#d7e7f5;font-size:.9rem}
+.planner-intro{color:#53697e;line-height:1.65;max-width:760px;margin:-5px 0 20px}
+.planner-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.planner-form,.saved-plans{background:#fff;border:1px solid #e1eaf1;border-radius:20px;padding:24px;box-shadow:0 8px 24px #193b5710}
+.planner-form label{display:block;font-weight:750;font-size:.9rem;margin:0 0 7px;color:#29445e}
+.planner-form input,.planner-form textarea{width:100%;font:inherit;border:1px solid #cfdae4;border-radius:11px;padding:12px;margin:0 0 16px;background:#fbfdff;color:#17324d}
+.planner-form input:focus,.planner-form textarea:focus{outline:2px solid #8bc8e8;border-color:#1677b8}
+.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.planner-submit{width:100%;background:#1677b8;color:#fff;box-shadow:none}
+.planner-submit:hover{background:#105f93}
+.planner-message{min-height:20px;margin-top:10px;color:#176337;font-size:.9rem}
+.saved-plans h3{margin-bottom:6px}
+.saved-hint{color:#718397;font-size:.85rem;margin-bottom:15px}
+.plan-item{border:1px solid #dce8f0;background:#f8fbfd;border-radius:13px;padding:14px;margin-top:10px}
+.plan-item strong{display:block;color:#17324d;margin-bottom:5px}
+.plan-item p{font-size:.88rem;line-height:1.5;color:#53697e;overflow-wrap:anywhere}
+.plan-delete{margin-top:10px;border:0;background:#fee9e7;color:#9b3028;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}
+.empty-plans{color:#718397;font-size:.9rem;padding:12px 0}
+.planner-notice{margin-top:16px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(110px,.7fr));gap:12px;margin:0 0 28px}
+.dashboard-card{background:#fff;border:1px solid #e1eaf1;border-radius:17px;padding:17px;box-shadow:0 8px 24px #193b5709}
+.dashboard-card.featured{background:linear-gradient(125deg,#10243b,#1677b8);color:white}
+.dashboard-card .mini-label{font-size:.7rem;letter-spacing:1.3px;font-weight:850;color:#8fc8e8}
+.dashboard-card h3{font-size:1.12rem;margin:7px 0}
+.dashboard-card p{font-size:.82rem;color:#62778b;line-height:1.4}
+.dashboard-card.featured p{color:#e1f1fb}
+.dashboard-card .stat{font-size:1.8rem;font-weight:900;color:#1677b8;margin:5px 0}
+.dashboard-card.featured .stat{color:#ffd166;font-size:2.2rem}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.activity-card{background:white;border:1px solid #e1eaf1;border-radius:18px;padding:22px;box-shadow:0 8px 24px #193b5709}
+.activity-card h3{margin:9px 0 7px;color:#17324d}
+.activity-card p{font-size:.92rem;line-height:1.55;color:#5a6e81}
+.activity-icon{font-size:1.35rem;color:#1677b8;font-weight:900}
+.notice-panel{background:#fff;border:1px solid #e1eaf1;border-radius:18px;padding:22px;box-shadow:0 8px 24px #193b5709}
+.notice-panel p{color:#53697e;line-height:1.6;font-size:.93rem}
+.notice-label{display:inline-block;background:#e8f4fb;color:#176b9e;padding:5px 10px;border-radius:20px;font-size:.75rem;font-weight:800;margin-bottom:10px}
+.plan-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.plan-chip{font-size:.75rem;font-weight:750;color:#31516d;background:#e8f3fa;border-radius:20px;padding:5px 9px}
+.plan-checklist{border-top:1px solid #dce8f0;margin-top:12px;padding-top:10px}
+.plan-check{display:flex;align-items:center;gap:8px;margin:7px 0;color:#53697e;font-size:.83rem}
+.plan-check input{width:16px;height:16px;margin:0;accent-color:#1677b8}
+.plan-progress{font-size:.78rem;color:#1677b8;font-weight:800;margin-top:8px}
+body.dark .plan-chip{background:#29455d;color:#d8eafa}
+body.dark .plan-checklist{border-color:#40586e}
+body.dark .plan-check{color:#c2d2df}
+body.dark .notice-label{background:#29455d;color:#b8e3fb}
+@media(max-width:900px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-card.featured{grid-column:1/-1}}
+@media(max-width:760px){.activity-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.planner-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.calendar-layout{grid-template-columns:1fr}.container{padding:18px 15px 35px}.day{min-height:48px;font-size:.9rem}.calendar{padding:14px}.nav{padding:14px 16px}.intro{padding:15px 17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="site">
+<header>
+  <div class="nav">
+    <div class="logo">PAUSAS<span>ESCOLARES.</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#vacaciones">Plan familiar</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#avisos">Avisos</a>
+    </nav>
+    <div class="nav-actions"><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema">☾ Modo oscuro</button></div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="intro" id="inicio">
+    <div class="kicker">Año escolar 2026–2027</div>
+    <h2>Calendario de <span>pausas escolares</span></h2>
+    <p>Consulta las pausas escolares y los feriados nacionales de la República Dominicana.</p>
+  </section>
+
+  <section id="calendario">
+    <h2 class="section-title">Calendario escolar</h2>
+    <div class="legend">
+      <span class="legend-item"><i class="swatch pause"></i> Pausa escolar</span>
+      <span class="legend-item"><i class="swatch holiday"></i> Feriado nacional</span>
+      <span class="legend-item"><i class="swatch today"></i> Hoy</span>
+    </div>
+    <div class="calendar-layout">
+      <div class="calendar">
+        <div class="cal-head">
+          <button class="month-btn" id="prevMonth" aria-label="Mes anterior">‹</button>
+          <h3 id="monthName"></h3>
+          <button class="month-btn" id="nextMonth" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="weekdays">
+          <div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div>
+        </div>
+        <div class="days" id="daysGrid"></div>
+      </div>
+      <aside class="details" aria-live="polite">
+        <h3 id="selectedTitle">Selecciona una fecha</h3>
+        <div id="selectedBadge"><span class="pill normal">Información del calendario</span></div>
+        <p id="selectedText">Los días destacados indican pausas escolares o feriados nacionales. Pulsa una fecha para consultar sus detalles.</p>
+      </aside>
+    </div>
+    <div class="notice"><strong>Calendario sujeto a actualización:</strong> las pausas pueden cambiar y se añadirán nuevas fechas cuando el centro educativo las confirme. Revisa esta página periódicamente y confirma cualquier cambio con las comunicaciones oficiales del colegio. El calendario está limitado al año escolar 2026–2027.</div>
+  </section>
+
+  <section id="vacaciones">
+    <h2 class="section-title">Planifica tus vacaciones familiares</h2>
+    <p class="planner-intro">Marca los días en los que tu familia quiere viajar, descansar o hacer alguna actividad. Guarda varios planes y tenlos organizados en un solo lugar.</p>
+    <div class="planner-layout">
+      <form class="planner-form" id="tripForm">
+        <label for="tripName">Nombre del plan</label>
+        <input id="tripName" type="text" maxlength="55" placeholder="Ej. Viaje familiar de diciembre" required>
+        <div class="date-fields">
+          <div>
+            <label for="tripStart">Desde</label>
+            <input id="tripStart" type="date" min="2026-09-01" max="2027-08-31" required>
+          </div>
+          <div>
+            <label for="tripEnd">Hasta</label>
+            <input id="tripEnd" type="date" min="2026-09-01" max="2027-08-31" required>
+          </div>
+        </div>
+        <label for="tripDestination">Destino (opcional)</label>
+        <input id="tripDestination" type="text" maxlength="70" placeholder="Ej. Puerto Plata, Punta Cana...">
+        <div class="date-fields">
+          <div><label for="tripPeople">Cantidad de personas</label><input id="tripPeople" type="number" min="1" max="30" value="4"></div>
+          <div><label for="tripBudget">Presupuesto estimado (RD$)</label><input id="tripBudget" type="number" min="0" step="500" placeholder="Ej. 25000"></div>
+        </div>
+        <label for="tripActivities">Actividades (opcional)</label>
+        <textarea id="tripActivities" rows="2" maxlength="250" placeholder="Ej. Playa, excursiones, parques..."></textarea>
+        <label for="tripNotes">Notas (opcional)</label>
+        <textarea id="tripNotes" rows="3" maxlength="220" placeholder="Transporte, reservas u otros detalles..."></textarea>
+        <button class="primary planner-submit" type="submit">＋ Guardar plan familiar</button>
+        <p class="planner-message" id="plannerMessage" aria-live="polite"></p>
+      </form>
+      <div class="saved-plans">
+        <h3>Tus planes guardados</h3>
+        <p class="saved-hint">Los planes se guardan en este navegador.</p>
+        <div id="plansList"><p class="empty-plans">Todavía no has guardado ningún plan.</p></div>
+      </div>
+    </div>
+    <div class="notice planner-notice">Los planes guardados se quedan en este dispositivo y navegador. No se envían ni se sincronizan automáticamente con otros teléfonos o computadoras.</div>
+  </section>
+
+  <section id="informacion">
+    <h2 class="section-title">Información importante</h2>
+    <div class="info-grid">
+      <article class="info-card"><div class="emoji">01</div><h3>Pausas escolares</h3><p>Los periodos marcados en naranja identifican los recesos del calendario escolar.</p></article>
+      <article class="info-card"><div class="emoji">02</div><h3>Feriados nacionales</h3><p>Los días verdes corresponden a conmemoraciones y feriados nacionales de República Dominicana.</p></article>
+      <article class="info-card"><div class="emoji">03</div><h3>Para las familias</h3><p>Usa este calendario como referencia para organizar actividades, compromisos y tiempo en familia.</p></article>
+    </div>
+  </section>
+
+  <section id="actividades">
+    <h2 class="section-title">Ideas para disfrutar las pausas</h2>
+    <p class="planner-intro">Algunas ideas sencillas para aprovechar los días libres, con o sin viaje.</p>
+    <div class="activity-grid">
+      <article class="activity-card"><div class="activity-icon">01 · Aire libre</div><h3>Un día de playa</h3><p>Organicen una salida familiar, preparen comida, agua y protector solar, y disfruten del día sin complicarse.</p></article>
+      <article class="activity-card"><div class="activity-icon">02 · Naturaleza</div><h3>Explorar un lugar nuevo</h3><p>Visiten un parque, jardín o espacio natural. Una caminata puede convertirse en un buen recuerdo familiar.</p></article>
+      <article class="activity-card"><div class="activity-icon">03 · En casa</div><h3>Un día diferente</h3><p>Películas, juegos de mesa, cocinar juntos o comenzar un pequeño proyecto creativo.</p></article>
+    </div>
+  </section>
+
+  <section id="avisos">
+    <h2 class="section-title">Avisos y actualizaciones</h2>
+    <div class="notice-panel"><span class="notice-label">INFORMACIÓN IMPORTANTE</span><p><strong>Las fechas pueden cambiar.</strong> Se podrán agregar nuevas pausas o modificar las existentes cuando el centro educativo confirme la información. Esta página no está conectada automáticamente con el colegio ni envía notificaciones. Los cambios deben actualizarse manualmente en el calendario.</p></div>
+  </section>
+</div>
+<footer>PAUSAS ESCOLARES 2026–2027 · República Dominicana</footer>
+</main>
+
+<script>
+// PAUSAS ESCOLARES
+const pauses=[
+  {start:"2026-10-19",end:"2026-10-30",name:"Pausa escolar de octubre"},
+  {start:"2026-12-24",end:"2027-01-08",name:"Pausa escolar de Navidad"},
+  {start:"2027-03-22",end:"2027-04-02",name:"Pausa escolar de Semana Santa"},
+  {start:"2027-07-12",end:"2027-07-30",name:"Pausa escolar de julio"},
+  {start:"2027-08-02",end:"2027-08-06",name:"Pausa escolar de agosto"}
+];
+
+// FERIADOS REGISTRADOS
+const holidays={
+  "2026-09-24":"Nuestra Señora de las Mercedes",
+  "2026-11-09":"Día de la Constitución (trasladado)",
+  "2026-12-25":"Navidad",
+  "2027-01-01":"Año Nuevo",
+  "2027-01-04":"Día de los Santos Reyes (trasladado)",
+  "2027-01-21":"Nuestra Señora de la Altagracia",
+  "2027-01-25":"Natalicio de Juan Pablo Duarte (trasladado)",
+  "2027-02-27":"Independencia Nacional",
+  "2027-03-26":"Viernes Santo",
+  "2027-05-01":"Día del Trabajo",
+  "2027-05-27":"Corpus Christi",
+  "2027-08-16":"Día de la Restauración",
+  "2027-09-24":"Nuestra Señora de las Mercedes",
+  "2027-11-06":"Día de la Constitución",
+  "2027-12-25":"Navidad"
+};
+
+// CALENDARIO INTERACTIVO
+let shownMonth=new Date(2026,8,1);
+let selectedKey=null;
+
+const monthName=document.getElementById("monthName");
+const daysGrid=document.getElementById("daysGrid");
+const selectedTitle=document.getElementById("selectedTitle");
+const selectedBadge=document.getElementById("selectedBadge");
+const selectedText=document.getElementById("selectedText");
+
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+
+const dateFromKey=k=>{
+  const [y,m,d]=k.split("-").map(Number);
+  return new Date(y,m-1,d);
+};
+
+function pauseFor(key){
+  return pauses.find(p=>key>=p.start&&key<=p.end);
+}
+
+function renderCalendar(){
+  const y=shownMonth.getFullYear();
+  const m=shownMonth.getMonth();
+
+  monthName.textContent=shownMonth.toLocaleDateString("es-DO",{
+    month:"long",
+    year:"numeric"
+  });
+
+  daysGrid.innerHTML="";
+
+  const first=(new Date(y,m,1).getDay()+6)%7;
+  const count=new Date(y,m+1,0).getDate();
+
+  for(let i=0;i<first;i++){
+    const blank=document.createElement("div");
+    blank.className="day empty";
+    daysGrid.appendChild(blank);
+  }
+
+  for(let d=1;d<=count;d++){
+    const key=keyOf(y,m,d);
+    const pause=pauseFor(key);
+    const holiday=holidays[key];
+
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="day";
+    cell.textContent=d;
+
+    if(pause) cell.classList.add("pause");
+    if(holiday) cell.classList.add("holiday");
+
+    const today=new Date();
+    if(key===keyOf(today.getFullYear(),today.getMonth(),today.getDate())){
+      cell.classList.add("today");
+    }
+
+    if(key===selectedKey) cell.classList.add("selected");
+
+    if(pause||holiday){
+      const dot=document.createElement("span");
+      dot.className="dot";
+      dot.textContent="●";
+      cell.appendChild(dot);
+    }
+
+    cell.setAttribute("aria-label",
+      `${d} ${monthName.textContent}${pause?", pausa escolar":""}${holiday?", "+holiday:""}`
+    );
+
+    cell.addEventListener("click",()=>selectDate(key));
+    daysGrid.appendChild(cell);
+  }
+  updateMonthButtons();
+}
+
+function selectDate(key){
+  selectedKey=key;
+
+  const date=dateFromKey(key);
+  const pause=pauseFor(key);
+  const holiday=holidays[key];
+
+  selectedTitle.textContent=date.toLocaleDateString("es-DO",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+
+  if(pause&&holiday){
+    selectedBadge.innerHTML=
+      '<span class="pill pause">Pausa escolar</span> <span class="pill holiday">Feriado nacional</span>';
+
+    selectedText.textContent=
+      `${pause.name}. También se conmemora: ${holiday}.`;
+
+  }else if(pause){
+    selectedBadge.innerHTML=
+      '<span class="pill pause">Pausa escolar</span>';
+
+    selectedText.textContent=pause.name+".";
+
+  }else if(holiday){
+    selectedBadge.innerHTML=
+      '<span class="pill holiday">Feriado nacional</span>';
+
+    selectedText.textContent=holiday+".";
+
+  }else{
+    selectedBadge.innerHTML=
+      '<span class="pill normal">Día sin marca especial</span>';
+
+    selectedText.textContent=
+      "Esta fecha no aparece marcada como pausa escolar ni como feriado nacional en este calendario.";
+  }
+
+  renderCalendar();
+}
+
+const FIRST_MONTH=new Date(2026,8,1);
+const LAST_MONTH=new Date(2027,7,1);
+
+function updateMonthButtons(){
+  const current=shownMonth.getFullYear()*12+shownMonth.getMonth();
+  const first=FIRST_MONTH.getFullYear()*12+FIRST_MONTH.getMonth();
+  const last=LAST_MONTH.getFullYear()*12+LAST_MONTH.getMonth();
+  document.getElementById("prevMonth").disabled=current<=first;
+  document.getElementById("nextMonth").disabled=current>=last;
+}
+
+document.getElementById("prevMonth").addEventListener("click",()=>{
+  if(shownMonth>FIRST_MONTH){
+    shownMonth.setMonth(shownMonth.getMonth()-1);
+    renderCalendar();
+  }
+});
+
+document.getElementById("nextMonth").addEventListener("click",()=>{
+  if(shownMonth<LAST_MONTH){
+    shownMonth.setMonth(shownMonth.getMonth()+1);
+    renderCalendar();
+  }
+});
+
+// PLANIFICADOR DE VACACIONES FAMILIARES
+const STORAGE_KEY="planesFamiliaresPausasEscolares_2026_2027";
+const tripForm=document.getElementById("tripForm");
+const plansList=document.getElementById("plansList");
+const plannerMessage=document.getElementById("plannerMessage");
+
+function getPlans(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");}
+  catch(error){return [];}
+}
+
+function formatPlanDate(value){
+  if(!value)return "";
+  const [year,month,day]=value.split("-").map(Number);
+  return new Date(year,month-1,day).toLocaleDateString("es-DO",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+const checklistItems=[
+  "Confirmar transporte",
+  "Reservar alojamiento",
+  "Preparar documentos",
+  "Organizar ropa y equipaje",
+  "Revisar el presupuesto"
+];
+
+function renderPlans(){
+  const plans=getPlans();
+  plansList.innerHTML="";
+  if(!plans.length){
+    plansList.innerHTML='<p class="empty-plans">Todavía no has guardado ningún plan.</p>';
+    return;
+  }
+  plans.sort((a,b)=>a.start.localeCompare(b.start));
+  plans.forEach(plan=>{
+    if(!Array.isArray(plan.checklist))plan.checklist=[false,false,false,false,false];
+    const item=document.createElement("article");
+    item.className="plan-item";
+    const title=document.createElement("strong");
+    title.textContent=plan.name;
+    const dates=document.createElement("p");
+    dates.textContent=`${formatPlanDate(plan.start)} al ${formatPlanDate(plan.end)}`;
+    item.append(title,dates);
+
+    const meta=document.createElement("div");
+    meta.className="plan-meta";
+    const chips=[
+      plan.destination?"Destino: "+plan.destination:"",
+      `Personas: ${plan.people||1}`,
+      plan.budget!==""&&plan.budget!=null?`Presupuesto: RD$ ${Number(plan.budget).toLocaleString("es-DO")}`:""
+    ].filter(Boolean);
+    chips.forEach(value=>{
+      const chip=document.createElement("span");
+      chip.className="plan-chip";
+      chip.textContent=value;
+      meta.appendChild(chip);
+    });
+    item.appendChild(meta);
+
+    if(plan.activities){
+      const activity=document.createElement("p");
+      activity.textContent="Actividades: "+plan.activities;
+      item.appendChild(activity);
+    }
+    if(plan.notes){
+      const notes=document.createElement("p");
+      notes.textContent="Notas: "+plan.notes;
+      item.appendChild(notes);
+    }
+
+    const checklist=document.createElement("div");
+    checklist.className="plan-checklist";
+    const heading=document.createElement("strong");
+    heading.textContent="Preparativos";
+    checklist.appendChild(heading);
+
+    checklistItems.forEach((label,index)=>{
+      const row=document.createElement("label");
+      row.className="plan-check";
+      const input=document.createElement("input");
+      input.type="checkbox";
+      input.checked=Boolean(plan.checklist[index]);
+
+      input.addEventListener("change",()=>{
+        const all=getPlans();
+        const saved=all.find(p=>p.id===plan.id);
+        if(saved){
+          if(!Array.isArray(saved.checklist))saved.checklist=[false,false,false,false,false];
+          saved.checklist[index]=input.checked;
+          localStorage.setItem(STORAGE_KEY,JSON.stringify(all));
+          renderPlans();
+        }
+      });
+
+      const text=document.createElement("span");
+      text.textContent=label;
+      row.append(input,text);
+      checklist.appendChild(row);
+    });
+
+    const progress=document.createElement("p");
+    progress.className="plan-progress";
+    progress.textContent=`${plan.checklist.filter(Boolean).length} de 5 preparativos completados`;
+    checklist.appendChild(progress);
+    item.appendChild(checklist);
+
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="plan-delete";
+    remove.textContent="Eliminar plan";
+    remove.addEventListener("click",()=>{
+      if(confirm("¿Quieres eliminar este plan familiar?")){
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(getPlans().filter(p=>p.id!==plan.id)));
+        renderPlans();
+      }
+    });
+    item.appendChild(remove);
+    plansList.appendChild(item);
+  });
+}
+
+tripForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  const name=document.getElementById("tripName").value.trim();
+  const start=document.getElementById("tripStart").value;
+  const end=document.getElementById("tripEnd").value;
+  const notes=document.getElementById("tripNotes").value.trim();
+  const destination=document.getElementById("tripDestination").value.trim();
+  const people=Math.max(1,Math.min(30,Number(document.getElementById("tripPeople").value)||1));
+  const budget=document.getElementById("tripBudget").value;
+  const activities=document.getElementById("tripActivities").value.trim();
+
+  if(!name||!start||!end)return;
+  if(end<start){
+    plannerMessage.textContent="La fecha final no puede ser anterior a la fecha inicial.";
+    plannerMessage.style.color="#a33b32";
+    return;
+  }
+
+  const plans=getPlans();
+  plans.push({
+    id:`${Date.now()}_${Math.random().toString(16).slice(2)}`,
+    name,start,end,notes,destination,people,budget,activities,
+    checklist:[false,false,false,false,false]
+  });
+
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(plans));
+  tripForm.reset();
+  document.getElementById("tripPeople").value=4;
+  plannerMessage.textContent="Plan familiar guardado.";
+  plannerMessage.style.color="#176337";
+  renderPlans();
+});
+
+// MODO CLARO Y OSCURO
+const themeBtn=document.getElementById("themeBtn");
+
+function setTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent=dark?"☀ Modo claro":"☾ Modo oscuro";
+  localStorage.setItem("pausasEscolaresTheme",dark?"dark":"light");
+}
+
+setTheme(localStorage.getItem("pausasEscolaresTheme")==="dark");
+themeBtn.addEventListener("click",()=>{
+  setTheme(!document.body.classList.contains("dark"));
+});
+
+// INICIAR
+renderPlans();
+renderCalendar();
+</script>
+</body>
+</html>
